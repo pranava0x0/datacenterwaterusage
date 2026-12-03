@@ -177,7 +177,7 @@ documents via `data/state/scraper_state.db`.
 ## 6. Before committing
 
 ```bash
-python3 -m pytest -q          # must be green; ~740 tests, under 20s
+python3 -m pytest -q          # must be green; ~1,060 tests, ~30s
 python3 build_site.py         # regenerates pages/index.html + pages/llms.txt
 ```
 
@@ -205,3 +205,8 @@ Watched automatically (step 1), listed here so a human refresh doesn't miss them
 - 2026-11-22: **The url-watch fingerprints still pick up date banners.** The TX PUC FAQ ("Grid Condition for November NN") and the MI legislature header ("Senate adjourned until …") change every week, so they produce a `changed` hit each sweep. Expect that and read the bill history or FAQ body instead.
 - 2026-11-22: **The community-benefits mirror now refreshes daily upstream** and had grown to 336 local records vs our 125. A full §4b pass is several sessions of source checks. Upsert the status moves on records we already carry first (cheap, high value), then the water-related new records, then the rest (backlog).
 - 2026-11-22: Run tests and the build with the main checkout's venv (`"../../../.venv/bin/python"` from a worktree); worktrees have no `.venv`.
+- 2026-12-03: **A watched landing page can change because the data appeared one link deeper.** Utah's HB 76 page only gained "View Submitted Reports" links; the filings themselves (5 land-use notifications, 1 pre-construction report) were on `/data-centers/reports/`. The monitor now watches that page. When a `changed` hit adds a link, follow it before calling it cosmetic.
+- 2026-12-03: **Diff the committed snapshots instead of re-fetching to triage.** `git show <rev>:data/state/monitor_fingerprints_snapshots.json` for the before/after sweeps gives the exact words that changed. That took 6 hits to 2 that needed a fetch, in one command.
+- 2026-12-03: **Mirrored claim statements are not always verbatim.** CoreWeave's mirrored quote read "for new builds"; the page says "for new self-built data centers". Fetch every new claim's source and store the page's own words. Meta's info sheet is a PDF, so extract it with PyMuPDF.
+- 2026-12-03: The Fort Worth city site (`fortworthtexas.gov`) returns 403 to curl but is live; treat it as blocked, not dead.
+- 2026-12-03: Sources that produced hits this run: the UT Water Rights monitor (real), the community-benefits claims feed (+2). The upstream moratorium feed had no status moves on our 125 records; the 223 uncarried records are still backlog.
