@@ -824,6 +824,33 @@
       "published_at": "2026-07-01",
       "project_id": "qts-bessemer-al",
       "claim_type": "zero-water-design"
+    },
+    {
+      "id": "coreweave-water-closed-loop-standard",
+      "company_slug": "coreweave",
+      "theme": "water",
+      "statement": "Closed-loop cooling is our standard for new self-built data centers wherever technically feasible.",
+      "source_url": "https://www.coreweave.com/ai-data-center-development",
+      "source_title": "CoreWeave — AI data center development (commitments page)",
+      "captured_at": "2026-11-29",
+      "project_ids": [],
+      "aliases": [],
+      "claim_type": "zero-water-design"
+    },
+    {
+      "id": "meta-sarpy-water-pay-full-cost",
+      "company_slug": "meta",
+      "theme": "water",
+      "statement": "Meta has also worked with Metropolitan Utilities District (MUD) to pay the full cost of water and wastewater service for our data center.",
+      "source_url": "https://datacenters.atmeta.com/asset/sarpy-data-center-info-sheet/",
+      "source_title": "Meta — Sarpy Data Center info sheet",
+      "captured_at": "2026-12-02",
+      "project_id": "meta-sarpy-ne",
+      "project_ids": [
+        "meta-sarpy-ne"
+      ],
+      "aliases": [],
+      "claim_type": "site-specific-promise"
     }
   ]
 }
