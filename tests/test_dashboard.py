@@ -1919,3 +1919,18 @@ def test_virginia_public_sources_distinguish_estimate_missing_and_future_data():
     assert "No water volumes" in report["note"] and report["url"].endswith("RD637/PDF")
     law = rows["HB 496 / SB 553 reports"]
     assert law["status"] == "coming" and "January 2027" in law["note"]
+
+
+def test_audited_solutions_keep_permits_and_design_estimates_distinct():
+    import json
+    from pathlib import Path
+    data = json.loads((Path(__file__).resolve().parents[1] / 'data/reference/water_solutions.json').read_text())
+    items = {i['id']: i for c in data['categories'] for i in c['solutions']}
+    ohio = items['ohio-epa-ohd000001']
+    assert 'once' not in ohio['cross_ref_note']
+    assert 'not finalize' in ohio['description']
+    assert 'consumptive' in ohio['example']
+    design = items['nvidia-vera-rubin-dsx-dry-cooling']
+    assert design['status'] == 'proposed'
+    assert 'not metered' in design['description']
+    assert 'load boundary' in design['example']

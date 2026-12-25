@@ -1001,7 +1001,7 @@ SOURCES_DATA: dict = {
         {"level": "Virginia", "name": "DEQ VPDES Excel", "note": "WAF 403 block · stormwater-only permits anyway", "status": "blocked", "action": "Wait / retry"},
         # Ohio
         {"level": "Ohio", "name": "EPA ECHO DMR (OH)", "note": "4 Columbus-area WWTP permits · same aggregation limit", "status": "working", "action": "Add permits"},
-        {"level": "Ohio", "name": "Per-DC NPDES permits (ex-OHD000001)", "note": "General permit withdrawn 2026-07-21 · individual permits per facility", "status": "coming", "action": "Add permits as issued"},
+        {"level": "Ohio", "name": "Per-DC NPDES permits (ex-OHD000001)", "note": "Draft will not be finalized · issued permits and DMRs concern discharges, not total campus consumption", "status": "coming", "action": "Add permits as issued"},
         {"level": "Ohio", "name": "Central OH Water Study", "note": "Demand projections 40 → 90 MGD (2030 → 2050)", "status": "working", "action": "Annual update"},
         # Local / Utility
         {"level": "Local / Utility", "name": "Water service contracts", "note": "Per-DC monthly volumes · NDA-blocked in 25 of 31 VA localities", "status": "blocked", "action": "No FOIA path"},
@@ -4734,7 +4734,7 @@ def render_sources_tab():
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Sources accessible", sc["accessible"], help="Active data pipelines returning records")
     col2.metric("Hard-blocked", sc["blocked"], help="NDA · WAF · voluntary-only · no mandate")
-    col3.metric("Pending data sources", sc["coming"], help="HB 496 · OHD000001 · EIA 923")
+    col3.metric("Pending data sources", sc["coming"], help="Virginia supplier reports · Ohio individual discharge permits · EIA 923")
     col4.metric("Build queue", sc["build_queue"], help="Data available, scraper not yet built")
 
     st.divider()

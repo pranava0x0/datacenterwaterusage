@@ -237,6 +237,9 @@ class MonitorRun:
         for watch in list(watches if watches is not None else iter_watches()):
             try:
                 body = self.fetch(watch)
+                normalized = normalize(body)
+                if not normalized:
+                    raise ValueError("response has no readable content")
             except Exception as exc:  # noqa: BLE001 - one bad page must not
                 # abort the sweep; an unreachable source is itself worth
                 # surfacing, since it usually means the page moved.
@@ -258,7 +261,7 @@ class MonitorRun:
             current = fingerprint(body)
             prior = self.previous.get(watch.record_id)
             prior_snapshot = self.snapshots.get(watch.record_id)
-            self.snapshots[watch.record_id] = normalize(body)
+            self.snapshots[watch.record_id] = normalized
             if prior == current:
                 continue
             summary = (

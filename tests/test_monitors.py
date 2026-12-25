@@ -927,3 +927,39 @@ class TestSuiteDoesNotDirtyTheCheckout:
         }
         assert "FINGERPRINT_PATH" not in names, "derivation branches on the default"
         assert "SNAPSHOT_PATH" not in names, "derivation returns the default"
+
+
+@pytest.mark.parametrize('body', ['', '   ', '<html><body> </body></html>', '<script>renderPage()</script>'])
+@pytest.mark.parametrize('has_baseline', [False, True])
+def test_unreadable_response_is_a_failure_and_preserves_snapshot(body, has_baseline):
+    previous = {W.record_id: fingerprint('Permit draft')} if has_baseline else {}
+    snapshots = {W.record_id: 'Permit draft'} if has_baseline else {}
+    run = MonitorRun(fetch=lambda _: body, previous=previous.copy(), snapshots=snapshots.copy())
+    candidate, = run.run([W])
+    assert candidate.fingerprint == ''
+    assert 'no readable content' in candidate.summary
+    assert run.snapshots == snapshots
+    assert run.previous == previous
+
+
+def test_runner_retains_baseline_through_blank_response_and_recovers(tmp_path, monkeypatch, capsys):
+    from scrapers.monitors import run as runner
+
+    fp, queue = tmp_path / 'fingerprints.json', tmp_path / 'queue.json'
+    monkeypatch.setattr(runner.monitor_queue, 'SNAPSHOT_PATH', monitor_queue.snapshot_path_for(fp))
+    monkeypatch.setattr(runner.monitor_queue, 'FINGERPRINT_PATH', fp)
+    monkeypatch.setattr(runner.monitor_queue, 'QUEUE_PATH', queue)
+    monkeypatch.setattr(runner, 'iter_watches', lambda: iter([W]))
+    monkeypatch.setattr(runner, 'invalid_watches', lambda: [])
+    prior = fingerprint('Permit draft')
+    monitor_queue.save_fingerprints({W.record_id: prior}, 'before', snapshots={W.record_id: 'Permit draft'})
+    monkeypatch.setattr(runner, '_polite_get', lambda: lambda _: '<script>render()</script>')
+    assert runner.main([]) == 0
+    assert 'failed:    1' in capsys.readouterr().out
+    assert monitor_queue.load_fingerprints() == {W.record_id: prior}
+    assert monitor_queue.load_snapshots() == {W.record_id: 'Permit draft'}
+    monkeypatch.setattr(runner, '_polite_get', lambda: lambda _: '<p>Permit final</p>')
+    assert runner.main([]) == 0
+    assert 'changed:   1' in capsys.readouterr().out
+    assert monitor_queue.load_fingerprints() == {W.record_id: fingerprint('Permit final')}
+    assert monitor_queue.load_snapshots() == {W.record_id: 'Permit final'}

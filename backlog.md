@@ -863,3 +863,7 @@ These are large data-center water stories with no formal CWA enforcement action 
 - **Medium:** extend [claim-level evidence and current-law review](docs/docket-dataset.md) beyond the historical opinion pilot; normalize proceedings separately from opinions and resolve redistribution rights.
 - **Medium:** build an adjudicated evaluation set with related dockets/projects in one partition, unknown and contradicted examples, and versioned TypeSafe Jev passage-entailment trials. No model accuracy result exists yet. [Research](docs/research-docket-sources-2026-11-02.md).
 - **Low:** obtain permitted access to PermitTEC/NEPATEC files and verify the versioned join; their cards alone do not establish join coverage or redistribution rights.
+
+## Water claim evidence follow-up (2026-12-25)
+
+- **Medium:** Extend the focused review in `docs/water-claims-audit-2026-12-25.md` to legacy operator and per-query estimates. Prompt: "Verify one claim at a time against its primary original; record withdrawal/consumption, period, peak/fill/routine status, modeled/measured status, and IT/utility load boundary; leave unavailable evidence unknown."

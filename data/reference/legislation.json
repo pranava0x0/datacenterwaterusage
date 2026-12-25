@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-25",
   "note": "State + federal data center water/energy legislation, plus selected regulatory actions and major local zoning decisions. Verified entries had their status confirmed against a primary source (state legislature page, Congress.gov / GovInfo, official sponsor press release) on the listed last_verified date; unverified entries should be re-checked before being relied upon. July 5, 2026 addition: FL SB 484 — enacted (signed May 7, 2026, effective July 1, 2026), ratepayer cost-allocation protections, a 100,000 gal/day reclaimed-water cooling requirement, and preserved local zoning authority; resolves the 'Florida hyperscale data-center regulatory framework' backlog candidate with a confirmed bill number. June 27, 2026 additions: IA HF 2690 (water + energy reporting and a separate data-center electric tariff; introduced) and CT SB 245 (would have repealed Connecticut's data-center tax incentives and added clean-energy/sustainability conditions; failed — died on the Senate calendar). Each bill is enriched with recent_news (up to 3 dated items with source URLs), public_sentiment (a paragraph naming supporters/opponents), general_principles (tagged policy concepts), and a procedural timeline. These fields are best-effort as of last_updated and should be re-verified before being cited. Scope expanded 2026-05-28 to include regulatory rulemakings (OH EPA OHD000001) and major local ordinances (Loudoun ZOAM) that function as de facto data-center policy. August 24, 2026 additions (state/local + federal sweep): TX EO 2026-08 (data center audit) — Abbott's directive gating the ERCOT interconnection queue on a water-and-power audit of ~250-300 projects; VA DEQ Eastern Virginia groundwater study — the delayed Potomac Aquifer report finding no headroom for new industrial withdrawals east of I-95; ME EO 2026-04 (data center advisory council) — the alternative Gov. Mills chose the day the LD 307 veto was sustained; SC S. 724 — annual water-consumption reporting for data centers over 100 MW and 3 MGal/month; and three federal items (WRDA 2026 H.R. 9497, NDAA FY2026 Sec. 1531, H.R. 2940 Advancing Water Reuse Act). The House companion H.R. 9825 was merged into the existing US S. 4213 record rather than entered twice. County and city measures below the first-of-kind threshold live in local_actions.json and render on the States & Localities tab. September 26, 2026 additions: CA AB 2469 (permit-stage water supply assessment, 2028 drought plan, developer-funded water infrastructure; enacted with the 2026-09-21 package); US S. 5054 (Warner: bonus depreciation conditioned on water and power disclosure); seven state executive orders with data-center water terms — KY EO 2026-494 (water harm as a permit-denial ground), LA EO 26-058 (efficiency commitment as a tax-exemption condition), MA EO 658 (MassDEP water and wastewater protocols; community agreements above 25 MW), NE EO 26-17 (incentives closed; water study only), PA EO 2026-05 (annual DEP water reporting from July 2027), VA EO 22 (Eastern Virginia designated a cooling water scarcity area) and WY EO 2026-03 (voluntary closed-loop pillar); KS SB 98 (2025 tax exemption with a water-plan condition); and two failed bills, ID H 897 and VT H.727 (closed-loop mandate, vetoed). The TX PUC survey record gains the 2026-09-24 Attorney General investigation.",
   "bills": [
     {
@@ -4066,7 +4066,7 @@
       "status": "enacted",
       "status_detail": "9VAC25-200-40 implements the supplier reporting categories; the amendments took effect 2026-09-09 (Virginia Regulatory Town Hall). The October 2026 SCC budget report (RD637) is a separate collection.",
       "source_url": "https://law.lis.virginia.gov/admincode/title9/agency25/chapter200/section40/",
-      "last_verified": "2026-11-22",
+      "last_verified": "2026-12-25",
       "verified": true,
       "confidence": "high",
       "implements": [
@@ -4102,9 +4102,21 @@
           "date": "2027-01-01",
           "milestone": "Supplier reporting categories take effect",
           "detail": "Monthly or, if unavailable, quarterly volumes on the regular reporting schedule."
+        },
+        {
+          "date": "2026-12-14",
+          "milestone": "Revised reporting form published",
+          "detail": "OWS-3N (rev. November 2026) includes DATA transfer-use classification, monthly million-gallon volumes and a metered/estimated field. A blank form establishes reporting fields, not filed measurements or a public release schedule."
         }
       ],
       "recent_news": [
+        {
+          "date": "2026-12-14",
+          "title": "Water Withdrawal Reporting: revised OWS-3N forms",
+          "source": "Virginia Register of Regulations",
+          "url": "https://register.dls.virginia.gov/details.aspx?id=12618",
+          "takeaway": "The revised form distinguishes withdrawal, delivery and release, and identifies data centers with a DEQ air permit using DATA. Volume fields are monthly MG, not MGD."
+        },
         {
           "date": "2026-10-01",
           "title": "RD637: Report on Information Concerning Data Centers",
