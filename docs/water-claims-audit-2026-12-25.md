@@ -1,0 +1,13 @@
+# Water claims review — December 25, 2026
+
+This focused review covers the Ohio permitting solution and Sources row, Virginia's supplier-reporting instrument, and NVIDIA's reference-design solution. Other legacy estimates and operator statements were scanned for context but were not independently recertified. Stable record IDs and unrelated claims remain intact.
+
+| Record | Evidence and resulting treatment |
+| --- | --- |
+| `ohio-epa-ohd000001` | [Ohio EPA's July 21 notice](https://epa.ohio.gov/divisions-and-offices/surface-water/permitting/npdes-general-permits) says the draft will not be finalized and identifies individual permitting as the path forward. The solution now describes that operating regulatory route. Permits and discharge monitoring are distinct from campus withdrawals and consumptive losses. No issued facility permit or measured DMR was verified in this pass. |
+| `VA DEQ waterworks data-center reporting regulations` | [Final rule](https://register.dls.virginia.gov/details.aspx?id=12377): amendment effective September 9, 2026; reporting provision begins January 1, 2027. [December 14 form notice](https://register.dls.virginia.gov/details.aspx?id=12618) links revised OWS-3N. Its pages 2–3 identify withdrawal/delivery/release, DATA customers, metered/estimated method and monthly MG. A blank form supplies neither filed observations nor a public release date. Monthly volume is not MGD. |
+| `nvidia-vera-rubin-dsx-dry-cooling` | [NVIDIA's June 21 article](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/) describes a design and conditional estimates, not metered pilot results. The 2.6 million gallons/MW/year comparison concerns cooling-water consumption; the 50 MW cost example combines energy and water savings. IT versus utility load is unspecified. Initial fill, makeup and off-site generation-related water were not quantified. The solution now states those boundaries. |
+
+Ohio's pages blocked direct automated fetching in this environment; the agency notice was available through indexed primary-source text. Virginia's Register, its linked form, and NVIDIA's article were read through the research browser. No downloaded original was archived or assigned a content hash. Source URLs and record IDs identify provenance; they do not establish immutable versions or certify other statements in those records. The broader operator-claims corpus and per-query estimates still require claim-by-claim verification before being described as audited.
+
+The empty-response monitor regression is covered separately: blank or script-only responses retain the last usable baseline, report failure, and allow later real changes to be detected. This does not identify every nonempty error or bot-challenge page.

@@ -4,6 +4,11 @@ Errors encountered during development, scraping, and testing. Each entry include
 
 Format:
 ```
+### [2026-12-25] Empty monitor responses replaced usable baselines
+- **Module:** `scrapers/monitors/base_monitor.py`.
+- **Root cause:** Code bug. A blank HTTP response or script-only HTML normalized to an empty string, which was fingerprinted as a successful observation and replaced the last usable snapshot.
+- **Resolution:** Fixed. Empty normalized URL-watch responses enter the existing failure path before state changes. API-backed watches retain valid empty search results. Regression tests cover first observations, existing baselines, persisted CLI state, and recovery. No assertion is made about nonempty error pages.
+
 ### [YYYY-MM-DD] Short description
 - **Module**: which scraper/extractor/module
 - **Error**: error message or traceback summary

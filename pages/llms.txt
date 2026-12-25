@@ -2,7 +2,7 @@
 
 > Tracking how US data centers draw, discharge, and disclose cooling water — permits, enforcement, statutes, and state and local policy, from public records. Scraped sources are EPA ECHO DMR flow at receiving wastewater treatment plants, state permit portals and utility financial reports; alongside them are curated national datasets: data-center water legislation, water-law cases relevant to data centers mapped to a registry of statutory and doctrinal readings, county and city measures, data-center sites with documented water conflicts, and company water claims.
 
-Static build 2026-12-03. Dashboard: https://pranava0x0.github.io/datacenterwaterusage/ · Source: https://github.com/pranava0x0/datacenterwaterusage
+Static build 2026-12-25. Dashboard: https://pranava0x0.github.io/datacenterwaterusage/ · Source: https://github.com/pranava0x0/datacenterwaterusage
 
 ## Key numbers
 
@@ -122,12 +122,12 @@ Static build 2026-12-03. Dashboard: https://pranava0x0.github.io/datacenterwater
 
 The dashboard's States & Localities tab covers 42 states with at least one tracked measure and 125 county, city and town actions (93 of them water-related), mirrored from pranava0x0/datacentercommunitybenefits and corrected against primary sources. State-level instruments live in the legislation dataset above; this layer is the county and city measures that dataset is too coarse to hold, and it carries no cross-references to other records. States are listed because something tracked happened in them, so an absent state means nothing has been tracked there rather than that nothing is happening.
 
-State activity, newest first: Utah (2026-11-09), Virginia (2026-10-01), Florida (2026-10), Texas (2026-09-24), California (2026-09-21), Nevada (2026-09-18), Oregon (2026-09-08), Massachusetts (2026-09-08), Maryland (2026-09-01), South Carolina (2026-09), Ohio (2026-09), Minnesota (2026-09), Illinois (2026-09), Georgia (2026-09), Alabama (2026-09), Nebraska (2026-08-19), Pennsylvania (2026-08-18), Kentucky (2026-08-18), Wisconsin (2026-08), New York (2026-08), North Carolina (2026-08), Michigan (2026-08), Indiana (2026-08), New Mexico (2026-07-02), Washington (2026-07), Mississippi (2026-07), Missouri (2026-07), Iowa (2026-07), Colorado (2026-07), Louisiana (2026-06-25), Wyoming (2026-06-03), Arkansas (2026-06), Vermont (2026-05-29), New Jersey (2026-05-27), Connecticut (2026-05-06), Kansas (2026-05-01), Rhode Island (2026-05), Idaho (2026-05), Maine (2026-04-29), Oklahoma (2026-04), West Virginia (2026-03-27), South Dakota (2026-03-24).
+State activity, newest first: Virginia (2026-12-14), Utah (2026-11-09), Florida (2026-10), Texas (2026-09-24), California (2026-09-21), Nevada (2026-09-18), Oregon (2026-09-08), Massachusetts (2026-09-08), Maryland (2026-09-01), South Carolina (2026-09), Ohio (2026-09), Minnesota (2026-09), Illinois (2026-09), Georgia (2026-09), Alabama (2026-09), Nebraska (2026-08-19), Pennsylvania (2026-08-18), Kentucky (2026-08-18), Wisconsin (2026-08), New York (2026-08), North Carolina (2026-08), Michigan (2026-08), Indiana (2026-08), New Mexico (2026-07-02), Washington (2026-07), Mississippi (2026-07), Missouri (2026-07), Iowa (2026-07), Colorado (2026-07), Louisiana (2026-06-25), Wyoming (2026-06-03), Arkansas (2026-06), Vermont (2026-05-29), New Jersey (2026-05-27), Connecticut (2026-05-06), Kansas (2026-05-01), Rhode Island (2026-05), Idaho (2026-05), Maine (2026-04-29), Oklahoma (2026-04), West Virginia (2026-03-27), South Dakota (2026-03-24).
 
-### Moved in the last 120 days (34 movements)
+### Moved in the last 120 days (29 movements)
 
+- 2026-12-14 — Virginia — VA DEQ waterworks data-center reporting regulations — Enacted — Revised reporting form published
 - 2026-11-09 — Utah — UT HB 76 — Enacted — First pre-construction report filed
-- 2026-10-01 — Virginia — VA DEQ waterworks data-center reporting regulations — Enacted — Separate SCC budget report published
 - 2026-10 — Manatee County, FL — Manatee County — In force — The article states plainly: "Large-scale data centers are known to require substantial water and electrical resources to power and cool specialized computer servers."
 - 2026-10 — Leon County, FL — Leon County — In force — Commissioner Carolyn Cummings is described as wanting review to examine "water consumption, electricity demand, environmental impacts."
 - 2026-09-24 — Texas — TX PUC Energy and Water Use Survey (data centers) — Introduced — Attorney General investigation

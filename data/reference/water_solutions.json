@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-03",
+  "last_updated": "2026-12-25",
   "description": "Solutions to data center water challenges, organized by actor type. Drawn from enacted legislation, utility programs, enforcement outcomes, and industry practice documented across the tracker's datasets.",
   "categories": [
     {
@@ -71,15 +71,15 @@
         },
         {
           "id": "ohio-epa-ohd000001",
-          "title": "Ohio EPA Data Center Wastewater General Permit (OHD000001)",
-          "status": "proposed",
-          "actor_type": "federal",
-          "actor": "Ohio EPA (US EPA Region 5)",
-          "description": "First proposed general permit requiring data centers to file Discharge Monitoring Reports (DMRs) directly for cooling-tower blowdown, closing the gap where DC cooling water routes through municipal WWTPs with no facility-level accounting. Withdrawn in favour of individual permits.",
-          "example": "Draft noticed October 2025; comment period closed January 16, 2026; withdrawn July 21, 2026 after more than 7,000 comments. Ohio EPA now reviews each data-center discharge under an individual NPDES permit, so the per-facility DMRs arrive permit by permit rather than through one statewide instrument.",
-          "source_url": "https://epa.ohio.gov/",
-          "cross_ref_tab": "data",
-          "cross_ref_note": "The draft general permit itself; discharge data will come from the oh_epa_general_permit scraper once it is finalized",
+          "title": "Ohio individual wastewater permitting after OHD000001 withdrawal",
+          "status": "deployed",
+          "actor_type": "state",
+          "actor": "Ohio EPA",
+          "description": "Ohio EPA announced on July 21, 2026 that it would not finalize draft general permit OHD000001. The agency identified individual NPDES permitting as the path forward for covered wastewater discharges.",
+          "example": "An issued permit and its monitoring reports can document a regulated discharge. They do not by themselves measure campus water withdrawals or consumptive losses. Verify the discharge route and issued permit before expecting facility data.",
+          "source_url": "https://epa.ohio.gov/divisions-and-offices/surface-water/permitting/npdes-general-permits",
+          "cross_ref_tab": "legislation",
+          "cross_ref_note": "Withdrawn draft; no future data release is expected from its general-permit scraper.",
           "cross_ref_targets": [
             "OH EPA OHD000001 (draft general permit)"
           ]
@@ -245,12 +245,12 @@
         },
         {
           "id": "nvidia-vera-rubin-dsx-dry-cooling",
-          "title": "Nvidia Vera Rubin DSX Reference Design (Near-Zero Water Cooling)",
-          "status": "pilot",
+          "title": "NVIDIA DSX dry-cooling reference design (company estimate)",
+          "status": "proposed",
           "actor_type": "industry",
           "actor": "Nvidia, with Motivair (Schneider Electric's advanced cooling division)",
-          "description": "Nvidia unveiled the Vera Rubin DSX data center reference design at London Climate Week (June 2026): a fully liquid-cooled architecture using a 75% water / 25% propylene glycol coolant circulated in a closed loop at up to 45°C, paired with outdoor dry coolers that reject heat to ambient air in favorable climates, eliminating on-site water consumption for cooling.",
-          "example": "Nvidia estimates the design cuts water use from the ~2.6 million gallons per MW/year typical of cooling-tower systems to near zero, saving a 50 MW hyperscale facility over $4M/year in combined cooling energy and water costs. It is a reference design for the upcoming Rubin GPU platform; no named customer deployment has been announced yet.",
+          "description": "NVIDIA describes a closed-loop liquid-cooling reference design with coolant up to 45°C. In favorable climates, dry coolers can reject heat without evaporative cooling. These are company design claims, not metered campus results.",
+          "example": "NVIDIA estimates near-zero facility cooling-water consumption versus a conventional cooling-tower comparison of roughly 2.6 million gallons per MW per year. Its example of over $4 million in annual savings for a 50 MW facility combines cooling energy and water costs. The article does not specify the MW load boundary or provide measurements of initial fill, routine makeup, or off-site electricity-related water use.",
           "source_url": "https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/"
         }
       ]

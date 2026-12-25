@@ -46,7 +46,7 @@ so you re-verify the two things that changed instead of the sixty that didn't.
 |---|---|
 | `changed` | The watched page differs from last sweep. Triage it. |
 | `baselined` | First observation. No change implied — the sweep just recorded a starting point. |
-| `failed` | Could not fetch. **Usually means the page moved**, which is itself stale data. Fix the `monitor.key` in the record. |
+| `failed` | Fetch failed or the response contained no readable content. The last usable baseline is retained. Inspect the response and monitor URL before changing the record. |
 
 `--dry-run` reports without writing. `--only "<record id>"` runs one watch.
 
