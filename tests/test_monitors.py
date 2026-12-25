@@ -963,3 +963,18 @@ def test_runner_retains_baseline_through_blank_response_and_recovers(tmp_path, m
     assert 'changed:   1' in capsys.readouterr().out
     assert monitor_queue.load_fingerprints() == {W.record_id: fingerprint('Permit final')}
     assert monitor_queue.load_snapshots() == {W.record_id: 'Permit final'}
+
+
+def test_api_search_with_no_documents_can_baseline_and_report_removal():
+    from scrapers.monitors.clients import canonical_federal_register
+
+    body = canonical_federal_register({'results': []})
+    assert body == ''
+    watch = Watch(record_id='empty-search', dataset='legislation', kind='federal-register', key='data center')
+    baseline, = MonitorRun(fetch=lambda _: body).run([watch])
+    assert baseline.fingerprint == fingerprint(body)
+    assert baseline.previous_fingerprint is None
+    previous = {watch.record_id: fingerprint('Previous document')}
+    changed, = MonitorRun(fetch=lambda _: body, previous=previous).run([watch])
+    assert changed.fingerprint and changed.previous_fingerprint == previous[watch.record_id]
+    assert changed.summary == 'watched page changed since last run'

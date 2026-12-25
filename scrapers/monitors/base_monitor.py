@@ -238,7 +238,7 @@ class MonitorRun:
             try:
                 body = self.fetch(watch)
                 normalized = normalize(body)
-                if not normalized:
+                if watch.kind == "url-watch" and not normalized:
                     raise ValueError("response has no readable content")
             except Exception as exc:  # noqa: BLE001 - one bad page must not
                 # abort the sweep; an unreachable source is itself worth
