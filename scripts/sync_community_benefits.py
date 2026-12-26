@@ -1,4 +1,4 @@
-"""The upsert half of the datacentercommunitybenefits mirror (Spec F).
+"""The upsert half of the datacenterpolicy mirror (Spec F).
 
 Two datasets in this tracker mirror the Data Center Community Benefits
 project: `company_water_claims.json` (its `docs/data/claims.json`, filtered to
@@ -44,7 +44,7 @@ BASE = Path(__file__).resolve().parent.parent
 LOCAL_ACTIONS_PATH = BASE / "data" / "reference" / "local_actions.json"
 CLAIMS_PATH = BASE / "data" / "reference" / "company_water_claims.json"
 
-SOURCE_REPO = "pranava0x0/datacentercommunitybenefits"
+SOURCE_REPO = "pranava0x0/datacenterpolicy"
 RAW_BASE = f"https://raw.githubusercontent.com/{SOURCE_REPO}/main/docs/data"
 CLAIMS_URL = f"{RAW_BASE}/claims.json"
 MORATORIUMS_URL = f"{RAW_BASE}/moratoriums.json"

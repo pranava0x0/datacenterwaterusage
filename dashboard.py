@@ -4472,7 +4472,7 @@ def render_company_water_claims():
         _render_water_claim_card(claim)
 
     st.caption(
-        f"Snapshotted from {payload.get('source_repo', 'datacentercommunitybenefits')} "
+        f"Snapshotted from {payload.get('source_repo', 'datacenterpolicy')} "
         f"on {payload.get('last_updated', 'unknown')}. "
         "Quotes are verbatim — they reflect what each company has *claimed*, "
         "not independently verified water usage. See the Transparency Scorecard "
@@ -7056,7 +7056,7 @@ def _build_project_check_html(payload_src: str | None = None) -> str:
     payload = "" if payload_src else precedent_payload_json()
     src_attr = f' data-src="{esc(payload_src)}"' if payload_src else ""
     examples = load_project_examples().get("examples", [])
-    download_base = "" if payload_src else "https://pranava0x0.github.io/datacenterwaterusage/"
+    download_base = "" if payload_src else "https://pranava0x0.github.io/datacenterwater/"
 
     state_options = "".join(
         f'<option value="{code}">{esc(name)}</option>' for code, name in sorted(US_STATE_NAMES.items(), key=lambda kv: kv[1])

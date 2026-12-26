@@ -1,4 +1,4 @@
-"""Tests for the datacentercommunitybenefits mirror's merge half (Spec F).
+"""Tests for the datacenterpolicy mirror's merge half (Spec F).
 
 Two rules are worth pinning with tests, because getting either wrong is
 silent: a re-sync of an unchanged source must change nothing, and a re-sync

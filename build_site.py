@@ -410,7 +410,7 @@ def build_company_claims() -> str:
 
     parts.append(
         f'<p class="src-note">Snapshotted from '
-        f'{esc(payload.get("source_repo", "datacentercommunitybenefits"))} on '
+        f'{esc(payload.get("source_repo", "datacenterpolicy"))} on '
         f'{esc(payload.get("last_updated", "unknown"))}. Quotes are verbatim — they '
         'reflect what each company has <em>claimed</em>, not independently verified '
         'water usage. See the Transparency Scorecard for what is actually measurable.</p>'
@@ -2431,8 +2431,8 @@ if (recCount) applyRecFilter();
 
 
 LLMS_TXT_PATH = BASE_DIR / "pages" / "llms.txt"
-SITE_URL = "https://pranava0x0.github.io/datacenterwaterusage/"
-REPO_URL = "https://github.com/pranava0x0/datacenterwaterusage"
+SITE_URL = "https://pranava0x0.github.io/datacenterwater/"
+REPO_URL = "https://github.com/pranava0x0/datacenterwater"
 
 
 def _llms_project_check_lines() -> list[str]:
