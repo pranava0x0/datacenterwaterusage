@@ -1235,7 +1235,7 @@ class TestMasleyComparisons:
         )
 
 
-# --- Tests for Company Water Claims panel (mirrored from datacentercommunitybenefits) ---
+# --- Tests for Company Water Claims panel (mirrored from datacenterpolicy) ---
 
 
 # Derived, not duplicated: the renderer colours a claim by looking this value
